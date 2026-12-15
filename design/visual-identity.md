@@ -123,7 +123,7 @@ The coder turning this into `tailwind.config.ts` should:
 ## What's deliberately NOT here
 
 - Dark mode. v0.1.0 ships light-only. Workshop tone is warm-paper; dark mode adds testing surface for marginal benefit on a content-static site.
-- Logo / wordmark. Repo name renders as plaintext in the nav for v0.1.0.
+- Logo / wordmark. No logo: the site name (`SITE_NAME` in `src/site.ts`) renders as plain text in the nav.
 - Custom illustrations. v0.1.0 uses photographs of models only.
 
 Sign-off: alienbushman.
