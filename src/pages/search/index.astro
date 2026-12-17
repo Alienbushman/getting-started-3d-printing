@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import { SITE_NAME } from '../../site';
 
 const base = import.meta.env.BASE_URL;
 const pagefindBase = `${base.replace(/\/$/, '')}/pagefind`;
@@ -7,7 +8,7 @@ const pagefindBase = `${base.replace(/\/$/, '')}/pagefind`;
 
 <Base
   title="Search"
-  description="Search the getting-started-3d-printing site — guides, models, glossary."
+  description={`Search ${SITE_NAME} — guides, models and glossary.`}
 >
   <head slot="head">
     <link rel="stylesheet" href={`${pagefindBase}/pagefind-ui.css`} />

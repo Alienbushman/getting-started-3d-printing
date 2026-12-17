@@ -3,6 +3,7 @@ import '@fontsource/space-grotesk/600.css';
 import '@fontsource/inter/400.css';
 import '@fontsource/inter/500.css';
 import '@fontsource/inter/600.css';
+import { SITE_NAME } from '../site';
 
 interface Props {
   title: string;
@@ -10,8 +11,13 @@ interface Props {
   ogImage?: string;
 }
 
-const { title, description = 'Beginner-friendly 3D printing guides and printable models.', ogImage } = Astro.props;
+const { title, description = 'Beginner-friendly 3D printing guides and printable models.', ogImage: ogImageProp } = Astro.props;
+// The home page's title is the site name itself; don't print it twice.
+const fullTitle = title === SITE_NAME ? title : `${title} — ${SITE_NAME}`;
 const base = import.meta.env.BASE_URL;
+// 087.044 (#2846): default og:image so social share previews always render a card.
+// hero.jpg is the locked workshop-tone hero asset; per-page overrides via `ogImage` prop.
+const ogImage = ogImageProp ?? `${base}images/hero.jpg`;
 const pathname = Astro.url.pathname;
 const navActive = (segment: string) =>
   pathname.startsWith(`${base.replace(/\/$/, '')}/${segment}`) ? 'text-ink font-semibold' : '';
@@ -24,15 +30,16 @@ const navActive = (segment: string) =>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
     <meta name="description" content={description} />
-    <meta property="og:title" content={`${title} — getting-started-3d-printing`} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:site_name" content={SITE_NAME} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    {ogImage && <meta property="og:image" content={ogImage} />}
-    {ogImage && <meta name="twitter:card" content="summary_large_image" />}
-    {ogImage && <meta name="twitter:image" content={ogImage} />}
+    <meta property="og:image" content={new URL(ogImage, Astro.site ?? Astro.url).toString()} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={new URL(ogImage, Astro.site ?? Astro.url).toString()} />
     <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
     <link rel="icon" href={`${base}favicon.ico`} />
-    <title>{title} — getting-started-3d-printing</title>
+    <title>{fullTitle}</title>
     <slot name="head" />
   </head>
   <body class="bg font-sans text-ink">
@@ -41,12 +48,12 @@ const navActive = (segment: string) =>
     </a>
 
     <header class="border-b border-neutral-100">
-      <div class="mx-auto max-w-content px-4 md:px-8 lg:px-12 flex items-center justify-between h-14">
+      <div class="mx-auto max-w-content px-4 md:px-8 lg:px-12 flex flex-wrap items-center justify-between gap-x-8 gap-y-2 min-h-14 py-3">
         <a href={`${base}`} class="font-display font-semibold text-sm text-ink">
-          getting-started-3d-printing
+          {SITE_NAME}
         </a>
         <nav aria-label="Site navigation">
-          <ul class="flex gap-6 text-sm text-neutral-500">
+          <ul class="flex flex-wrap gap-x-4 gap-y-2 sm:gap-x-6 text-sm text-neutral-500">
             <li><a href={`${base}start/`} class={`hover:text-ink transition-colors ${navActive('start')}`}>Start</a></li>
             <li><a href={`${base}models/`} class={`hover:text-ink transition-colors ${navActive('models')}`}>Models</a></li>
             <li><a href={`${base}guide/`} class={`hover:text-ink transition-colors ${navActive('guide')}`}>Guide</a></li>
